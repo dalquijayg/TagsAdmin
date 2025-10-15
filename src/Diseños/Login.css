@@ -1,0 +1,341 @@
+/* Estilos generales */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%); /* Fondo oscuro con tonos azul-púrpura */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    color: #E0E0E0; /* Color de texto general para el cuerpo */
+}
+
+/* Contenedor principal */
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+    z-index: 1;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Caja de login */
+.login-box {
+    background-color: rgba(25, 25, 45, 0.95); /* Fondo oscuro semitransparente */
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); /* Sombra más pronunciada */
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Borde sutil */
+}
+
+/* Franja de colores */
+.color-strip {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px; /* Margen debajo de la franja para separarlo del título */
+    margin-top: 5px; /* Pequeño margen arriba si quieres */
+    gap: 4px;
+}
+
+.color-strip-item {
+    height: 5px;
+    width: 35px;
+    border-radius: 3px;
+    transition: all 0.5s;
+}
+
+.color-strip:hover .color-strip-item {
+    height: 8px;
+}
+
+/* Colores para la franja: Rojo y Blanco */
+.color-strip-item:nth-child(odd) { background-color: #E74C3C; } /* Rojo */
+.color-strip-item:nth-child(even) { background-color: #F8F8F8; } /* Blanco */
+
+
+/* Título */
+h2 {
+    color: #E74C3C; /* Título en rojo */
+    margin-bottom: 30px; /* Espacio debajo del título */
+    font-weight: 600;
+    font-size: 1.8rem;
+    text-shadow: 0 0 5px rgba(231, 76, 60, 0.3);
+}
+
+/* Campos de entrada */
+.input-container {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.input-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #F8F8F8; /* Labels en blanco */
+    font-weight: 500;
+}
+
+.input-container label i {
+    margin-right: 8px;
+    color: #E74C3C; /* Iconos en rojo */
+}
+
+.input-container input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #3A3A50; /* Borde oscuro */
+    background-color: #2D2D44; /* Fondo oscuro para los inputs */
+    color: #E0E0E0; /* Texto de input en blanco */
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+.input-container input:focus {
+    outline: none;
+    border-color: #E74C3C; /* Borde rojo al enfocar */
+    background-color: #3A3A50; /* Fondo un poco más claro al enfocar */
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+}
+
+/* Wrapper para contraseña con botón de mostrar/ocultar */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #E74C3C; /* Icono del toggle en rojo */
+    cursor: pointer;
+    padding: 8px;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.toggle-password:hover {
+    color: #FF7043; /* Rojo más brillante al pasar el ratón */
+}
+
+/* Botón de ingreso (restaurado) */
+.btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 250px;
+    margin: 30px auto 0; /* Márgenes para centrarlo abajo del formulario */
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%); /* Degradado rojo */
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(231, 76, 60, 0.5);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn i {
+    margin-left: 10px;
+    transition: transform 0.3s;
+}
+
+.btn:hover i {
+    transform: translateX(5px);
+}
+
+/* Pie de página */
+.footer-text {
+    margin-top: 30px;
+    color: #A0A0A0; /* Texto de pie de página en gris claro */
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Burbujas decorativas */
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.1; /* Menos opacas para un fondo oscuro */
+    animation: float 20s infinite linear;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    33% {
+        transform: translateY(-50px) rotate(120deg);
+    }
+    66% {
+        transform: translateY(20px) rotate(240deg);
+    }
+}
+
+/* Burbujas en tonos de rojo, blanco y gris oscuro */
+.bubble1 {
+    width: 100px;
+    height: 100px;
+    background-color: #E74C3C; /* Rojo */
+    top: 20%;
+    left: 10%;
+    animation-duration: 35s;
+}
+
+.bubble2 {
+    width: 60px;
+    height: 60px;
+    background-color: #F8F8F8; /* Blanco */
+    top: 30%;
+    right: 15%;
+    animation-duration: 25s;
+}
+
+.bubble3 {
+    width: 80px;
+    height: 80px;
+    background-color: #4A4A60; /* Gris oscuro */
+    bottom: 20%;
+    left: 20%;
+    animation-duration: 30s;
+}
+
+.bubble4 {
+    width: 70px;
+    height: 70px;
+    background-color: #C0392B; /* Rojo más oscuro */
+    bottom: 30%;
+    right: 25%;
+    animation-duration: 40s;
+}
+
+.bubble5 {
+    width: 120px;
+    height: 120px;
+    background-color: #F8F8F8; /* Blanco */
+    top: 60%;
+    right: 5%;
+    animation-duration: 45s;
+}
+
+.bubble6 {
+    width: 65px;
+    height: 65px;
+    background-color: #E74C3C; /* Rojo */
+    top: 15%;
+    left: 35%;
+    animation-duration: 32s;
+}
+
+.bubble7 {
+    width: 90px;
+    height: 90px;
+    background-color: #4A4A60; /* Gris oscuro */
+    bottom: 15%;
+    right: 30%;
+    animation-duration: 38s;
+}
+
+.bubble8 {
+    width: 50px;
+    height: 50px;
+    background-color: #C0392B; /* Rojo más oscuro */
+    top: 45%;
+    left: 5%;
+    animation-duration: 28s;
+}
+
+/* Estados de error y éxito */
+.login-box.error {
+    animation: shake 0.5s ease-in-out;
+    box-shadow: 0 20px 60px rgba(231, 76, 60, 0.6); /* Sombra roja más intensa */
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+    20%, 40%, 60%, 80% { transform: translateX(8px); }
+}
+
+.login-box.success {
+    box-shadow: 0 20px 60px rgba(39, 174, 96, 0.4); /* Verde para éxito (puedes cambiarlo a un tono de rojo/blanco si prefieres) */
+}
+
+/* Estado de submitting para el botón */
+.login-box.submitting .btn { /* Aplica al botón original */
+    background: #616161; /* Fondo gris para el botón cuando está enviando */
+    animation: pulse-btn 1.5s infinite;
+}
+
+@keyframes pulse-btn {
+    0% { box-shadow: 0 0 0 0 rgba(97, 97, 97, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(97, 97, 97, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(97, 97, 97, 0); }
+}
+
+/* Responsive */
+@media screen and (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .login-box {
+        padding: 30px 20px;
+        border-radius: 15px;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .color-strip-item {
+        width: 28px;
+    }
+    
+    .bubble {
+        opacity: 0.05; /* Menos opacas en móvil */
+    }
+}

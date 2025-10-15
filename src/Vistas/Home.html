@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Sistema de Gestión</title>
+    <link rel="stylesheet" href="../Diseños/Home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Menú Lateral -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-section">
+                <i class="fas fa-tags"></i>
+                <h2>Sistema</h2>
+            </div>
+            <button class="toggle-btn" id="toggleSidebar">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Información del Usuario -->
+        <div class="user-info">
+            <div class="user-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="user-details">
+                <h3 id="userName">Usuario</h3>
+                <p id="userRole">Administrador</p>
+            </div>
+        </div>
+
+        <!-- Navegación del Menú -->
+        <nav class="sidebar-nav">
+            <ul class="menu-list">
+                <!-- Dashboard -->
+                <li class="menu-item active">
+                    <a href="#" class="menu-link" data-section="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span class="menu-text">Dashboard</span>
+                    </a>
+                </li>
+
+                <!-- Menú Etiquetas -->
+                <li class="menu-item has-submenu">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-tag"></i>
+                        <span class="menu-text">Etiquetas</span>
+                        <i class="fas fa-chevron-down submenu-arrow"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li>
+                            <a href="#" class="submenu-link" data-section="ver-solicitudes">
+                                <i class="fas fa-list"></i>
+                                <span>Ver Solicitudes</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Menú Reportes -->
+                <li class="menu-item has-submenu">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-chart-bar"></i>
+                        <span class="menu-text">Reportes</span>
+                        <i class="fas fa-chevron-down submenu-arrow"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li>
+                            <a href="#" class="submenu-link" data-section="reporte-etiquetas">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Etiquetas</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Botón de Cerrar Sesión -->
+        <div class="sidebar-footer">
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span class="menu-text">Cerrar Sesión</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content" id="mainContent">
+        <!-- Header -->
+        <header class="content-header">
+            <div class="header-left">
+                <button class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="current-date">
+                    <i class="fas fa-calendar-day"></i>
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Secciones de Contenido -->
+        <div class="content-body">
+            
+            <!-- SECCIÓN DASHBOARD -->
+            <section class="content-section active" id="dashboard-section">
+                <!-- Tarjetas de Resumen -->
+                <div class="stats-grid">
+                    <div class="stat-card card-pending">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pendingCount">0</h3>
+                            <p>Solicitudes Pendientes</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card card-completed">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="completedCount">0</h3>
+                            <p>Solicitudes Completadas</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card card-total">
+                        <div class="stat-icon">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalLabels">0</h3>
+                            <p>Total Etiquetas</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card card-today">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="todayCount">0</h3>
+                            <p>Solicitudes Hoy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filtros de Rango de Fecha para Gráficas -->
+                <div class="dashboard-card chart-filters">
+                    <div class="card-header">
+                        <h2><i class="fas fa-filter"></i> Filtros de Análisis</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="filters-grid-dashboard">
+                            <div class="filter-group-dashboard">
+                                <label for="chartDateFrom">
+                                    <i class="fas fa-calendar-alt"></i> Fecha Desde
+                                </label>
+                                <input 
+                                    type="date" 
+                                    id="chartDateFrom" 
+                                    class="filter-input-dashboard"
+                                >
+                            </div>
+                            
+                            <div class="filter-group-dashboard">
+                                <label for="chartDateTo">
+                                    <i class="fas fa-calendar-alt"></i> Fecha Hasta
+                                </label>
+                                <input 
+                                    type="date" 
+                                    id="chartDateTo" 
+                                    class="filter-input-dashboard"
+                                >
+                            </div>
+                            
+                            <div class="filter-actions-dashboard">
+                                <button class="btn-apply-filters" id="applyChartFiltersBtn">
+                                    <i class="fas fa-search"></i> Aplicar Filtros
+                                </button>
+                                <button class="btn-reset-filters" id="resetChartFiltersBtn">
+                                    <i class="fas fa-redo"></i> Último Mes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráficas -->
+                <div class="charts-grid">
+                    <!-- Gráfica de Estado General -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-chart-pie"></i> Estado General</h2>
+                            <div class="chart-info">
+                                <span id="generalPeriodText" class="period-text">Último mes</span>
+                            </div>
+                        </div>
+                        <div class="card-body chart-container">
+                            <canvas id="generalChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Gráfica de Productos Más Solicitados -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-box"></i> Productos Más Solicitados</h2>
+                            <div class="chart-info">
+                                <span id="productsPeriodText" class="period-text">Último mes</span>
+                            </div>
+                        </div>
+                        <div class="card-body chart-container">
+                            <canvas id="productsChart"></canvas>
+                            <div class="no-data-chart" id="productsNoData" style="display: none;">
+                                <i class="fas fa-inbox"></i>
+                                <p>No hay datos para mostrar</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gráfica de Usuarios Más Activos -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-users"></i> Usuarios Más Activos</h2>
+                            <div class="chart-info">
+                                <span id="usersPeriodText" class="period-text">Último mes</span>
+                            </div>
+                        </div>
+                        <div class="card-body chart-container">
+                            <canvas id="usersChart"></canvas>
+                            <div class="no-data-chart" id="usersNoData" style="display: none;">
+                                <i class="fas fa-inbox"></i>
+                                <p>No hay datos para mostrar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN VER SOLICITUDES -->
+            <section class="content-section" id="ver-solicitudes-section">
+                <div class="dashboard-card full-width">
+                    <div class="card-header">
+                        <h2><i class="fas fa-list"></i> Todas las Solicitudes</h2>
+                        <div class="card-actions">
+                            <input type="date" class="filter-input" id="filterDate">
+                            <button class="btn-action" id="searchBtn">
+                                <i class="fas fa-search"></i> Buscar
+                            </button>
+                            <button class="btn-action" id="refreshBtn">
+                                <i class="fas fa-sync-alt"></i> Actualizar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="data-table" id="allRequestsTable">
+                                <thead>
+                                    <tr>
+                                        <th>UPC</th>
+                                        <th>Solicitante</th>
+                                        <th>Cantidad</th>
+                                        <th>Precio</th>
+                                        <th>Fecha Solicitud</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="allRequestsTableBody">
+                                    <tr class="no-data">
+                                        <td colspan="7">
+                                            <i class="fas fa-inbox"></i>
+                                            <p>No hay solicitudes para mostrar</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN REPORTE ETIQUETAS -->
+            <section class="content-section" id="reporte-etiquetas-section">
+                <div class="dashboard-card full-width">
+                    <div class="card-header">
+                        <h2><i class="fas fa-file-chart-line"></i> Reporte de Etiquetas</h2>
+                        <div class="card-actions">
+                            <input type="date" class="filter-input" id="reportStartDate">
+                            <input type="date" class="filter-input" id="reportEndDate">
+                            <button class="btn-action" id="generateReportBtn">
+                                <i class="fas fa-file-download"></i> Generar
+                            </button>
+                            <button class="btn-action" id="exportReportBtn">
+                                <i class="fas fa-file-excel"></i> Exportar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Resumen del Reporte -->
+                        <div class="report-summary">
+                            <div class="summary-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <p>Período</p>
+                                    <h3 id="reportPeriod">-</h3>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <i class="fas fa-tags"></i>
+                                <div>
+                                    <p>Total Etiquetas</p>
+                                    <h3 id="reportTotalLabels">0</h3>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <i class="fas fa-dollar-sign"></i>
+                                <div>
+                                    <p>Valor Total</p>
+                                    <h3 id="reportTotalValue">Q 0.00</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tabla del Reporte -->
+                        <div class="table-container">
+                            <table class="data-table" id="reportTable">
+                                <thead>
+                                    <tr>
+                                        <th>UPC</th>
+                                        <th>Solicitante</th>
+                                        <th>Cantidad</th>
+                                        <th>Precio</th>
+                                        <th>Subtotal</th>
+                                        <th>Fecha</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportTableBody">
+                                    <tr class="no-data">
+                                        <td colspan="7">
+                                            <i class="fas fa-inbox"></i>
+                                            <p>Seleccione un rango de fechas y haga clic en "Generar"</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Overlay para móvil -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../Logica/Home.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema de Gestión</title>
+    <link rel="stylesheet" href="../Diseños/Login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Elementos decorativos de fondo -->
+    <div class="bg-decoration bubble bubble1"></div>
+    <div class="bg-decoration bubble bubble2"></div>
+    <div class="bg-decoration bubble bubble3"></div>
+    <div class="bg-decoration bubble bubble4"></div>
+    <div class="bg-decoration bubble bubble5"></div>
+    <div class="bg-decoration bubble bubble6"></div>
+    <div class="bg-decoration bubble bubble7"></div>
+    <div class="bg-decoration bubble bubble8"></div>
+    
+    <div class="container">
+        <div class="login-box">
+            <!-- SE ELIMINA EL LOGO-CONTAINER Y SU CONTENIDO -->
+            <!-- <div class="logo-container logo-button" id="logoLoginButton">
+                <img src="../Imagenes/EtiquetaVacia.png" alt="Logo" class="logo">
+                <p class="logo-button-text">Ingresar</p> 
+            </div> -->
+            
+            <!-- Franja de colores, la mantendremos para dar un toque de diseño -->
+            <div class="color-strip">
+                <div class="color-strip-item color-red"></div>
+                <div class="color-strip-item color-white"></div>
+                <div class="color-strip-item color-red"></div>
+                <div class="color-strip-item color-white"></div>
+                <div class="color-strip-item color-red"></div>
+                <div class="color-strip-item color-white"></div>
+                <div class="color-strip-item color-red"></div>
+                <div class="color-strip-item color-white"></div>
+            </div>
+            
+            <h2>Acceso al Sistema</h2>
+            
+            <form id="loginForm">
+                <div class="input-container">
+                    <label for="usuario">
+                        <i class="fas fa-user"></i> Usuario
+                    </label>
+                    <input type="text" id="usuario" required autocomplete="username">
+                </div>
+                
+                <div class="input-container">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Contraseña
+                    </label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" required autocomplete="current-password">
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- SE REHABILITA EL BOTÓN DE INGRESAR TRADICIONAL -->
+                <button type="submit" class="btn">
+                    INGRESAR <i class="fas fa-sign-in-alt"></i>
+                </button>
+            </form>
+            
+            <div class="footer-text">
+                <p>Etiquetas y Reportes V.1.0.0</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../Logica/Login.js"></script>
+</body>
+</html>

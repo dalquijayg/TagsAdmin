@@ -1,0 +1,20 @@
+{
+  "name": "tags-admin",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "electron src/index.js",
+    "pack": "electron-builder",
+    "package": "electron-builder -p always"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "electron": "^37.3.1",
+    "electron-reload": "^2.0.0-alpha.1",
+    "mysql2": "^3.15.1",
+    "sweetalert2": "^11.23.0"
+  }
+}

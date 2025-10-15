@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ver Solicitudes de Etiquetas</title>
+    <link rel="stylesheet" href="../Diseños/Etiquetas/VerSolicitudesEtiquetas.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="page-header">
+        <div class="header-content">
+            <div class="header-left">
+                <i class="fas fa-tags header-icon"></i>
+                <div class="header-text">
+                    <h1>Solicitudes de Etiquetas Pendientes</h1>
+                    <p>Generar e imprimir etiquetas solicitadas</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <!-- Selector de Impresora -->
+                <div class="printer-section">
+                    <div class="printer-label">
+                        <i class="fas fa-print"></i>
+                        <span>Impresora:</span>
+                    </div>
+                    <select id="printerSelect" class="printer-select">
+                        <option value="">Predeterminada del sistema</option>
+                    </select>
+                    <button class="btn-refresh-printer" id="refreshPrintersBtn" title="Actualizar impresoras">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                
+                <!-- Estadísticas -->
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <span class="stat-number" id="totalPending">0</span>
+                            <span class="stat-label">Pendientes</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-print"></i>
+                        <div>
+                            <span class="stat-number" id="totalLabels">0</span>
+                            <span class="stat-label">Etiquetas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección de Filtros -->
+    <section class="filters-section">
+        <div class="filters-container">
+            <div class="filters-header">
+                <h2><i class="fas fa-filter"></i> Filtros de Búsqueda</h2>
+                <button class="btn-clear-filters" id="clearFiltersBtn">
+                    <i class="fas fa-times-circle"></i> Limpiar Filtros
+                </button>
+            </div>
+
+            <div class="filters-grid">
+                <!-- Filtro por UPC -->
+                <div class="filter-group">
+                    <label for="filterUpc">
+                        <i class="fas fa-barcode"></i> Buscar por UPC
+                    </label>
+                    <div class="input-with-icon">
+                        <input 
+                            type="text" 
+                            id="filterUpc" 
+                            placeholder="Ingrese código UPC..."
+                            class="filter-input"
+                        >
+                        <i class="fas fa-search input-icon"></i>
+                    </div>
+                </div>
+
+                <!-- Filtro por Descripción -->
+                <div class="filter-group">
+                    <label for="filterDescription">
+                        <i class="fas fa-align-left"></i> Buscar por Descripción
+                    </label>
+                    <div class="input-with-icon">
+                        <input 
+                            type="text" 
+                            id="filterDescription" 
+                            placeholder="Ingrese descripción del producto..."
+                            class="filter-input"
+                        >
+                        <i class="fas fa-search input-icon"></i>
+                    </div>
+                </div>
+
+                <!-- Filtro por Fecha Desde -->
+                <div class="filter-group">
+                    <label for="filterDateFrom">
+                        <i class="fas fa-calendar-alt"></i> Fecha Desde
+                    </label>
+                    <div class="input-with-icon">
+                        <input 
+                            type="date" 
+                            id="filterDateFrom" 
+                            class="filter-input"
+                        >
+                        <i class="fas fa-calendar input-icon"></i>
+                    </div>
+                </div>
+
+                <!-- Filtro por Fecha Hasta -->
+                <div class="filter-group">
+                    <label for="filterDateTo">
+                        <i class="fas fa-calendar-alt"></i> Fecha Hasta
+                    </label>
+                    <div class="input-with-icon">
+                        <input 
+                            type="date" 
+                            id="filterDateTo" 
+                            class="filter-input"
+                        >
+                        <i class="fas fa-calendar input-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filters-actions">
+                <button class="btn-action btn-search" id="searchBtn">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+                <button class="btn-action btn-refresh" id="refreshBtn">
+                    <i class="fas fa-sync-alt"></i> Actualizar
+                </button>
+                <button class="btn-action btn-print-all" id="printAllBtn">
+                    <i class="fas fa-print"></i> Imprimir Todas
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Resultados -->
+    <section class="results-section">
+        <div class="results-container">
+            <div class="results-header">
+                <h2><i class="fas fa-list"></i> Solicitudes Encontradas</h2>
+                <div class="results-info">
+                    <span id="resultsCount">0 resultados</span>
+                </div>
+            </div>
+
+            <!-- Tabla de Solicitudes -->
+            <div class="table-wrapper">
+                <table class="requests-table" id="requestsTable">
+                    <thead>
+                        <tr>
+                            <th class="col-checkbox">
+                                <input type="checkbox" id="selectAllCheckbox" title="Seleccionar todos">
+                            </th>
+                            <th class="col-user">
+                                <i class="fas fa-user"></i> Solicitante
+                            </th>
+                            <th class="col-products-count">
+                                <i class="fas fa-box"></i> Productos
+                            </th>
+                            <th class="col-total-labels">
+                                <i class="fas fa-tags"></i> Total Etiquetas
+                            </th>
+                            <th class="col-date">
+                                <i class="fas fa-calendar"></i> Última Solicitud
+                            </th>
+                            <th class="col-actions">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requestsTableBody">
+                        <!-- Los datos se cargarán dinámicamente -->
+                        <tr class="no-data">
+                            <td colspan="6">
+                                <div class="no-data-content">
+                                    <i class="fas fa-inbox"></i>
+                                    <h3>No hay solicitudes pendientes</h3>
+                                    <p>Las solicitudes de etiquetas aparecerán aquí agrupadas por usuario</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paginación (opcional para futuro) -->
+            <div class="pagination-container" id="paginationContainer" style="display: none;">
+                <div class="pagination-info">
+                    <span>Mostrando <strong id="showingFrom">1</strong> - <strong id="showingTo">10</strong> de <strong id="totalRecords">0</strong> registros</span>
+                </div>
+                <div class="pagination-buttons">
+                    <button class="btn-page" id="prevPageBtn" disabled>
+                        <i class="fas fa-chevron-left"></i> Anterior
+                    </button>
+                    <span class="page-numbers" id="pageNumbers">
+                        <button class="btn-page-number active">1</button>
+                    </span>
+                    <button class="btn-page" id="nextPageBtn">
+                        Siguiente <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Vista Previa de Etiqueta (Para futuro) -->
+    <div class="modal" id="previewModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-eye"></i> Vista Previa de Etiqueta</h2>
+                <button class="modal-close" id="closePreviewModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="previewModalBody">
+                <!-- Vista previa de la etiqueta -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal btn-cancel" id="cancelPrintBtn">
+                    Cancelar
+                </button>
+                <button class="btn-modal btn-confirm" id="confirmPrintBtn">
+                    <i class="fas fa-print"></i> Imprimir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay del Modal -->
+    <div class="modal-overlay" id="modalOverlay" style="display: none;"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../Logica/Etiquetas/VerSolicitudesEtiquetas.js"></script>
+</body>
+</html>
