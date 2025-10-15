@@ -10,11 +10,36 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Sistema de administracion de Etiquetas",
   "dependencies": {
-    "electron": "^37.3.1",
     "electron-reload": "^2.0.0-alpha.1",
     "mysql2": "^3.15.1",
     "sweetalert2": "^11.23.0"
+  }
+  ,
+  "devDependencies": {
+    "electron": "^37.3.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "dalquijayg",
+        "repo": "TagsAdmin"
+      }
+    ],
+    "appId": "com.tuempresa.wms",
+    "productName": "Tags-Admin",
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "src/EtiquetaVacia.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   }
 }
